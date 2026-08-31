@@ -312,98 +312,47 @@ function renderPlayer() {
 
 function changeDanger() {
 
-    if (!gameRunning)
-        return;
+    if (!gameRunning) return;
 
 
     // Remove old danger
+    cells.forEach(cell => {
 
-    cells.forEach(
+        cell.classList.remove("danger");
 
-        cell =>
-
-            cell.classList.remove(
-                "danger"
-            )
-
-    );
+    });
 
 
     dangerCells = [];
 
 
     // More danger each level
-
-    const dangerAmount =
-
-        18 +
-        level * 8;
+    const dangerAmount = 18 + level * 8;
 
 
-    for (
+    for (let i = 0; i < dangerAmount; i++) {
 
-        let i = 0;
-
-        i < dangerAmount;
-
-        i++
-
-    ) {
-
-        let index =
-
-            Math.floor(
-
-                Math.random()
-                * cells.length
-
-            );
-
-
-        const cell =
-
-            cells[index];
-
-
-        // Don't make player position danger
-
-        const playerIndex =
-
-            playerRow
-            * SIZE
-            + playerCol;
-
-
-        if (
-
-            index ===
-            playerIndex
-
-        ) {
-
-            continue;
-
-        }
-
-
-        cell.classList.add(
-            "danger"
+        const index = Math.floor(
+            Math.random() * cells.length
         );
 
 
-        dangerCells.push(
-            index
-        );
+        const cell = cells[index];
+
+
+        // Red CAN now spawn on the player
+        cell.classList.add("danger");
+
+
+        dangerCells.push(index);
 
     }
 
 
-    // Check player again
-
+    // Check if the player is now standing on red
     checkCollision();
 
 }
-
 
 // =========================================
 // MOVE PLAYER
