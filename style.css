@@ -1,0 +1,746 @@
+/* =========================================
+   RAGER
+========================================= */
+
+* {
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+:root {
+
+    --black: #050505;
+
+    --dark: #0c0c0c;
+
+    --red: #ff1e1e;
+
+    --dark-red: #7c0000;
+
+    --white: #ffffff;
+
+    --gray: #888;
+
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            #180000,
+            var(--black) 70%
+        );
+
+    color: var(--white);
+
+    font-family:
+
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =========================================
+   SCREENS
+========================================= */
+
+.screen {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 2rem;
+
+}
+
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+/* =========================================
+   START
+========================================= */
+
+.logo-box {
+
+    text-align: center;
+
+    margin-bottom: 3rem;
+
+}
+
+
+.logo-box h1 {
+
+    font-size:
+
+        clamp(
+            5rem,
+            16vw,
+            11rem
+        );
+
+    letter-spacing: 0.2em;
+
+    color: var(--red);
+
+    text-shadow:
+
+        0 0 10px #ff0000,
+        0 0 30px #700000,
+        0 0 70px #300000;
+
+}
+
+
+.subtitle {
+
+    margin-top: 1rem;
+
+    font-size:
+
+        clamp(
+            1.3rem,
+            3vw,
+            2rem
+        );
+
+    color: #aaa;
+
+    line-height: 1.4;
+
+}
+
+
+.warning {
+
+    margin-top: 2rem;
+
+    color: #ff5555;
+
+    letter-spacing: 0.15em;
+
+    font-size: 0.9rem;
+
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.main-button {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #ff2020,
+            #8d0000
+        );
+
+    color: white;
+
+    border:
+
+        2px solid #ff5555;
+
+    padding:
+
+        1rem
+        2.5rem;
+
+    font-size: 1.3rem;
+
+    font-weight: bold;
+
+    letter-spacing: 0.12em;
+
+    cursor: pointer;
+
+    box-shadow:
+
+        0 0 20px
+        rgba(255, 0, 0, 0.4);
+
+    transition:
+
+        transform 0.15s,
+        box-shadow 0.15s;
+
+}
+
+
+.main-button:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+
+        0 0 35px
+        rgba(255, 0, 0, 0.8);
+
+}
+
+
+.main-button:active {
+
+    transform: scale(0.95);
+
+}
+
+
+/* =========================================
+   GAME TOP
+========================================= */
+
+.game-top {
+
+    width:
+
+        min(
+            600px,
+            95vw
+        );
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 1rem;
+
+}
+
+
+.level-display {
+
+    color: #ccc;
+
+    font-weight: bold;
+
+    letter-spacing: 0.1em;
+
+}
+
+
+.timer {
+
+    font-size:
+
+        clamp(
+            2rem,
+            5vw,
+            3.5rem
+        );
+
+    color: var(--red);
+
+    font-weight: bold;
+
+    font-variant-numeric:
+
+        tabular-nums;
+
+}
+
+
+/* =========================================
+   BOARD
+========================================= */
+
+.board {
+
+    width:
+
+        min(
+            600px,
+            92vw
+        );
+
+    aspect-ratio: 1;
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(10, 1fr);
+
+    grid-template-rows:
+
+        repeat(10, 1fr);
+
+    gap: 2px;
+
+    padding: 5px;
+
+    background: #300000;
+
+    border:
+
+        3px solid
+        var(--red);
+
+    box-shadow:
+
+        0 0 20px
+        rgba(255, 0, 0, 0.4),
+        inset 0 0 30px
+        rgba(255, 0, 0, 0.15);
+
+}
+
+
+.cell {
+
+    background:
+
+        #111;
+
+    position: relative;
+
+}
+
+
+.cell.danger {
+
+    background:
+
+        var(--red);
+
+    box-shadow:
+
+        inset 0 0 12px
+        rgba(255, 255, 255, 0.3);
+
+}
+
+
+/* =========================================
+   PLAYER
+========================================= */
+
+.player {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size:
+
+        clamp(
+            1.4rem,
+            4vw,
+            2.5rem
+        );
+
+    filter:
+
+        drop-shadow(
+            0 0 6px white
+        );
+
+}
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.message {
+
+    margin:
+
+        1.3rem
+        0;
+
+    min-height: 2rem;
+
+    font-size:
+
+        clamp(
+            1.2rem,
+            3vw,
+            1.7rem
+        );
+
+    color: #ddd;
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.controls {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    margin-top: 0.5rem;
+
+}
+
+
+.middle-controls {
+
+    display: flex;
+
+    gap: 0.5rem;
+
+}
+
+
+.control-btn {
+
+    width: 70px;
+
+    height: 55px;
+
+    background:
+
+        #111;
+
+    color: white;
+
+    border:
+
+        2px solid
+        #333;
+
+    font-size: 1.5rem;
+
+    cursor: pointer;
+
+    transition:
+
+        background 0.15s,
+        transform 0.1s;
+
+}
+
+
+.control-btn:hover {
+
+    background:
+
+        #250000;
+
+    border-color:
+
+        var(--red);
+
+}
+
+
+.control-btn:active {
+
+    transform: scale(0.9);
+
+}
+
+
+.keyboard-help {
+
+    margin-top: 1rem;
+
+    color: #555;
+
+    font-size: 0.7rem;
+
+    letter-spacing: 0.15em;
+
+}
+
+
+/* =========================================
+   FINAL SCREEN
+========================================= */
+
+.final-box {
+
+    text-align: center;
+
+    max-width: 650px;
+
+}
+
+
+.fake-trophy {
+
+    font-size: 5rem;
+
+    margin-bottom: 1rem;
+
+}
+
+
+.final-box h1 {
+
+    font-size:
+
+        clamp(
+            2.5rem,
+            7vw,
+            5rem
+        );
+
+    color: var(--red);
+
+    text-shadow:
+
+        0 0 25px
+        rgba(255, 0, 0, 0.6);
+
+}
+
+
+.final-text {
+
+    font-size:
+
+        clamp(
+            1.5rem,
+            4vw,
+            2.3rem
+        );
+
+    margin-top: 1.5rem;
+
+}
+
+
+.wasted-time {
+
+    color:
+
+        var(--red);
+
+    font-size:
+
+        clamp(
+            2.2rem,
+            7vw,
+            5rem
+        );
+
+    font-weight: bold;
+
+    margin:
+
+        0.7rem
+        0;
+
+}
+
+
+.rage-result {
+
+    margin-top: 2rem;
+
+    padding: 1rem;
+
+    border:
+
+        2px solid
+        var(--red);
+
+    color:
+
+        #ff8888;
+
+    letter-spacing: 0.1em;
+
+    font-weight: bold;
+
+}
+
+
+.rager-won {
+
+    margin:
+
+        2rem
+        0;
+
+    font-size:
+
+        clamp(
+            2rem,
+            6vw,
+            4rem
+        );
+
+    color:
+
+        var(--red);
+
+    font-weight: bold;
+
+    text-shadow:
+
+        0 0 20px red;
+
+}
+
+
+/* =========================================
+   TROLL OVERLAY
+========================================= */
+
+.troll-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+
+        rgba(
+            0,
+            0,
+            0,
+            0.92
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 999;
+
+}
+
+
+#trollText {
+
+    color:
+
+        var(--red);
+
+    font-size:
+
+        clamp(
+            4rem,
+            20vw,
+            12rem
+        );
+
+    font-weight: 900;
+
+    text-shadow:
+
+        0 0 30px red;
+
+    animation:
+
+        shake
+        0.1s
+        infinite;
+
+}
+
+
+@keyframes shake {
+
+    0% {
+
+        transform:
+            translate(
+                -5px,
+                2px
+            );
+
+    }
+
+    50% {
+
+        transform:
+            translate(
+                5px,
+                -2px
+            );
+
+    }
+
+    100% {
+
+        transform:
+            translate(
+                -3px,
+                3px
+            );
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (
+    max-width: 600px
+) {
+
+    .screen {
+
+        padding: 1rem;
+
+    }
+
+    .board {
+
+        width: 95vw;
+
+    }
+
+    .control-btn {
+
+        width: 80px;
+        height: 60px;
+
+    }
+
+}
